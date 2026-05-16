@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Anti zoom iPhone -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
+  <title>Undangan Walimatul Khitan</title>
+
+  <style>
+
+    /* ======================================================
+       RESET DASAR
+    ====================================================== */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      overflow-x:hidden;
+      background:#000;
+      color:#fff;
+    }
+
+    section{
+      width:100%;
+      min-height:100vh;
+      min-height:100svh;
+
+      position:relative;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+
+      padding:20px;
+
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      z-index:1;
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:500px;
+    }
+
+    h1,h2,h3{
+      margin-bottom:15px;
+    }
+
+    p{
+      margin-bottom:10px;
+      line-height:1.6;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 20px;
+      margin-top:10px;
+
+      border:none;
+      border-radius:10px;
+
+      cursor:pointer;
+
+      background:#fff;
+      color:#000;
+
+      text-decoration:none;
+
+      transition:0.3s ease;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    /* ======================================================
+       COVER
+    ====================================================== */
+
+    #cover{
+      overflow:hidden;
+    }
+
+    .cover-blur{
+      position:absolute;
+      inset:-20px;
+
+      background-image:url('cover.jpg');
+      background-size:cover;
+      background-position:center;
+
+      filter:blur(8px);
+      transform:scale(1.1);
+
+      z-index:0;
+    }
+
+    .cover-content{
+      animation:fadeIn 1.5s ease;
+    }
+
+    .cover-subtitle{
+      letter-spacing:2px;
+      font-size:14px;
+      margin-bottom:15px;
+    }
+
+    .cover-name{
+      font-size:38px;
+      margin-bottom:10px;
+    }
+
+    .cover-parent{
+      font-size:14px;
+      opacity:0.9;
+    }
+
+    .open-btn{
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.05);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* ======================================================
+       ANAK KEMBAR
+    ====================================================== */
+
+    #anak .content{
+      max-width:700px;
+    }
+
+    .anak-wrapper{
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .anak-card{
+      width:220px;
+
+      background:rgba(255,255,255,0.08);
+
+      padding:15px;
+
+      border-radius:15px;
+
+      backdrop-filter:blur(5px);
+
+      transition:0.3s ease;
+    }
+
+    .anak-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .anak-photo-box{
+      width:100%;
+      height:250px;
+
+      overflow:hidden;
+
+      border-radius:12px;
+
+      margin-bottom:15px;
+    }
+
+    .anak-photo-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .orangtua-box{
+      margin-top:30px;
+    }
+
+    .orangtua-text{
+      margin-top:15px;
+
+      opacity:0;
+      max-height:0;
+
+      overflow:hidden;
+
+      transition:0.4s ease;
+    }
+
+    .orangtua-text.show{
+      opacity:1;
+      max-height:100px;
+    }
+
+    /* ======================================================
+       ACARA
+    ====================================================== */
+
+    .acara-box{
+      margin-bottom:20px;
+
+      padding:15px;
+
+      border-radius:15px;
+
+      background:rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(5px);
+    }
+
+    .qr-lokasi-box{
+      margin-top:20px;
+
+      opacity:0;
+      max-height:0;
+
+      overflow:hidden;
+
+      transition:0.4s ease;
+    }
+
+    .qr-lokasi-box.show{
+      opacity:1;
+      max-height:400px;
+    }
+
+    .qr-lokasi-img{
+      width:180px;
+      height:180px;
+
+      object-fit:cover;
+
+      border-radius:12px;
+
+      background:white;
+
+      padding:10px;
+
+      margin-bottom:10px;
+    }
+
+    /* ======================================================
+       COUNTDOWN
+    ====================================================== */
+
+    .countdown{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+
+      margin-top:20px;
+    }
+
+    .time-box{
+      width:80px;
+
+      padding:15px;
+
+      border-radius:10px;
+
+      background:rgba(255,255,255,0.15);
+    }
+
+    /* ======================================================
+       RSVP
+    ====================================================== */
+
+    form{
+      margin-top:20px;
+
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    input,
+    textarea,
+    select,
+    button{
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    #rsvp-status{
+      margin-top:15px;
+      line-height:1.5;
+      font-size:14px;
+    }
+
+    /* ======================================================
+       GIFT
+    ====================================================== */
+
+    .gift-box{
+      margin-top:25px;
+
+      opacity:0;
+      max-height:0;
+
+      overflow:hidden;
+
+      transition:0.5s ease;
+    }
+
+    .gift-box.show{
+      opacity:1;
+      max-height:1000px;
+    }
+
+    .gift-card{
+      background:rgba(255,255,255,0.08);
+
+      padding:20px;
+
+      margin-bottom:20px;
+
+      border-radius:15px;
+
+      backdrop-filter:blur(5px);
+    }
+
+    .gift-qris{
+      width:180px;
+      height:180px;
+
+      object-fit:cover;
+
+      background:white;
+
+      padding:10px;
+
+      border-radius:12px;
+
+      margin:15px 0;
+    }
+
+    /* ======================================================
+       GALERI
+    ====================================================== */
+
+    #galeri .content{
+      max-width:700px;
+    }
+
+    .galeri-slider{
+      width:100%;
+      overflow:hidden;
+      border-radius:20px;
+      margin-top:20px;
+    }
+
+    .galeri-track{
+      display:flex;
+      transition:transform 0.5s ease;
+    }
+
+    .galeri-item{
+      min-width:100%;
+    }
+
+    .galeri-item img{
+      width:100%;
+      height:420px;
+
+      object-fit:cover;
+
+      border-radius:20px;
+    }
+
+    /* ======================================================
+       NAVBAR
+    ====================================================== */
+
+    .bottom-nav{
+      position:fixed;
+
+      left:50%;
+      bottom:12px;
+
+      transform:translateX(-50%);
+
+      width:calc(100% - 20px);
+      max-width:500px;
+
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+
+      padding:10px 8px;
+
+      border-radius:20px;
+
+      background:rgba(0,0,0,0.75);
+
+      backdrop-filter:blur(10px);
+
+      z-index:9999;
+    }
+
+    .bottom-nav .nav-item{
+      text-decoration:none;
+
+      color:white;
+
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+
+      gap:4px;
+
+      font-size:11px;
+
+      opacity:0.6;
+
+      transition:0.3s ease;
+    }
+
+    .bottom-nav .nav-item img{
+      width:22px;
+      height:22px;
+
+      object-fit:contain;
+    }
+
+    .bottom-nav .nav-item.active{
+      opacity:1;
+      transform:translateY(-2px) scale(1.05);
+    }
+
+    .keyboard-open .bottom-nav{
+      bottom:5px;
+      opacity:0.4;
+    }
+
+    /* ======================================================
+       MUSIC BUTTON
+    ====================================================== */
+
+    .music-button{
+      position:fixed;
+
+      top:15px;
+      right:15px;
+
+      z-index:999;
+
+      width:50px;
+      height:50px;
+
+      border:none;
+      border-radius:50%;
+
+      cursor:pointer;
+
+      background:rgba(255,255,255,0.8);
+    }
+
+    /* ======================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media(max-width:600px){
+
+      .anak-wrapper{
+        flex-direction:column;
+        align-items:center;
+      }
+
+      .anak-card{
+        width:90%;
+        max-width:280px;
+      }
+
+      .galeri-item img{
+        height:320px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ======================================================
+       AUDIO
+  ====================================================== -->
+
+  <audio id="bg-music" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-button" id="music-btn">
+    ▶
+  </button>
+
+  <!-- ======================================================
+       COVER
+  ====================================================== -->
+
+  <section id="cover" style="background-image:url('cover.jpg');">
+
+    <div class="cover-blur"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content cover-content">
+
+      <p class="cover-subtitle">
+        Undangan Walimatul Khitan
+      </p>
+
+      <h1 class="cover-name">
+        Hakam & Hakim
+      </h1>
+
+      <p class="cover-parent">
+        Putra dari Bapak Imam Syafii (DINDIKBUD) & Ibu Tutik Faizah
+      </p>
+
+      <br>
+
+      <p>Kepada Yth.</p>
+
+      <h3 id="guest-name">
+        Tamu Undangan
+      </h3>
+
+      <button id="open-invitation" class="btn open-btn">
+        Buka Undangan
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       PEMBUKA
+  ====================================================== -->
+
+  <section id="pembuka" style="background-image:url('pembuka.jpg');">
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2></h2>
+
+      <p>
+        Assalamu’alaikum Warahmatullahi Wabarakatuh
+      </p>
+
+      <p>
+        Dengan memohon rahmat dan ridho Allah SWT,
+        kami bermaksud menyelenggarakan acara
+        Walimatul Khitan putra kami.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       ANAK KEMBAR
+  ====================================================== -->
+
+  <section id="anak" style="background-image:url('anak.jpg');">
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>Putra Kami</h2>
+
+      <div class="anak-wrapper">
+
+        <div class="anak-card">
+
+          <div class="anak-photo-box">
+            <img src="anak1.jpg" alt="">
+          </div>
+
+          <h3>Hakam</h3>
+
+          <p>Hakam Azmi Fasya</p>
+
+        </div>
+
+        <div class="anak-card">
+
+          <div class="anak-photo-box">
+            <img src="anak2.jpg" alt="">
+          </div>
+
+          <h3>Hakim</h3>
+
+          <p>Hakim Azmi Fasya</p>
+
+        </div>
+
+      </div>
+
+      <div class="orangtua-box">
+
+        <button id="toggle-orangtua" class="btn">
+          Lihat Nama Orang Tua
+        </button>
+
+        <div id="orangtua-text" class="orangtua-text">
+          Putra dari Bapak Imam Syafii (DINDIKBUD) & Ibu Tutik Faizah
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       ACARA
+  ====================================================== -->
+
+  <section id="acara" style="background-image:url('acara.jpg');">
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>Informasi Acara</h2>
+
+      <div class="acara-box">
+
+        <h3>Tanggal</h3>
+
+        <p>Kamis, 18 Juni 2026</p>
+
+      </div>
+
+      <div class="acara-box">
+
+        <h3>Jam</h3>
+
+        <p>11.00 WIB - Selesai</p>
+
+      </div>
+
+      <div class="acara-box">
+
+        <h3>Lokasi</h3>
+
+        <p>
+          Kediaman Bapak Imam Syafii (DINDIKBUD)<br>
+          GROGOL RT 06 RW 03, DESA GROGOL, KEC. KARANGTENGAH, KAB. DEMAK
+        </p>
+
+      </div>
+
+      <a
+        href="https://maps.google.com"
+        target="_blank"
+        class="btn"
+      >
+        Buka Google Maps
+      </a>
+
+      <button id="toggle-qr" class="btn">
+        Lihat QR Lokasi
+      </button>
+
+      <div id="qr-lokasi-box" class="qr-lokasi-box">
+
+        <img
+          src="qr-lokasi.jpg"
+          class="qr-lokasi-img"
+          alt=""
+        >
+
+        <p>Scan QR untuk membuka lokasi</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       COUNTDOWN
+  ====================================================== -->
+
+  <section
+    id="countdown-section"
+    style="background-image:url('countdown.jpg');"
+  >
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>Countdown Acara</h2>
+
+      <div class="countdown">
+
+        <div class="time-box">
+          <h2 id="days">0</h2>
+          <p>Hari</p>
+        </div>
+
+        <div class="time-box">
+          <h2 id="hours">0</h2>
+          <p>Jam</p>
+        </div>
+
+        <div class="time-box">
+          <h2 id="minutes">0</h2>
+          <p>Menit</p>
+        </div>
+
+        <div class="time-box">
+          <h2 id="seconds">0</h2>
+          <p>Detik</p>
+        </div>
+
+      </div>
+
+      <p id="event-finished"></p>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       RSVP
+  ====================================================== -->
+
+  <section id="rsvp" style="background-image:url('rsvp.jpg');">
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>RSVP</h2>
+
+      <form id="rsvpForm">
+
+        <input
+          type="text"
+          id="rsvpName"
+          name="nama"
+          placeholder="Nama"
+          required
+        >
+
+        <select
+          name="kehadiran"
+          id="attendance"
+          required
+        >
+          <option value="">Konfirmasi Kehadiran</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+
+        <textarea
+          name="pesan"
+          placeholder="Tulis ucapan"
+        ></textarea>
+
+        <button type="submit">
+          Kirim RSVP
+        </button>
+
+      </form>
+
+      <p id="rsvp-status"></p>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       GIFT
+  ====================================================== -->
+
+  <section id="gift" style="background-image:url('gift.jpg');">
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>Gift / Amplop Digital</h2>
+
+      <p>
+        Doa restu Anda merupakan hadiah terindah
+        bagi kami.
+      </p>
+
+      <button id="toggle-gift" class="btn">
+        Buka Amplop Digital
+      </button>
+
+      <div id="gift-box" class="gift-box">
+
+        <div class="gift-card">
+
+          <h3>Bank BRI</h3>
+
+          <p>001601129135507</p>
+
+          <p>a.n Imam Syafii</p>
+
+          <button
+            class="btn"
+            onclick="copyRekening()"
+          >
+            Salin Rekening
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       PENUTUP
+  ====================================================== -->
+
+  <section id="penutup" style="background-image:url('penutup.jpg');">
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>Terima Kasih</h2>
+
+      <p>
+        Merupakan suatu kehormatan dan
+        kebahagiaan bagi kami apabila
+        Bapak/Ibu/Saudara/i berkenan hadir.
+      </p>
+
+      <br>
+
+      <p>
+        Wassalamu’alaikum
+        Warahmatullahi Wabarakatuh
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       GALERI
+  ====================================================== -->
+
+  <section
+    id="galeri"
+    style="background-image:url('galeri-bg.jpg');"
+  >
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+      <h2>Galeri</h2>
+
+      <div class="galeri-slider">
+
+        <div class="galeri-track" id="galeri-track">
+
+          <div class="galeri-item">
+            <img src="foto1.jpg" alt="">
+          </div>
+
+          <div class="galeri-item">
+            <img src="foto2.jpg" alt="">
+          </div>
+
+          <div class="galeri-item">
+            <img src="foto3.jpg" alt="">
+          </div>
+
+          <div class="galeri-item">
+            <img src="foto4.jpg" alt="">
+          </div>
+
+          <div class="galeri-item">
+            <img src="foto5.jpg" alt="">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================
+       NAVBAR
+  ====================================================== -->
+
+  <div class="bottom-nav">
+
+    <a href="#cover" class="nav-item active">
+      <img src="icon-home.jpg" alt="">
+      <span>Home</span>
+    </a>
+
+    <a href="#anak" class="nav-item">
+      <img src="icon-anak.jpg" alt="">
+      <span>Anak</span>
+    </a>
+
+    <a href="#acara" class="nav-item">
+      <img src="icon-acara.jpg" alt="">
+      <span>Acara</span>
+    </a>
+
+    <a href="#rsvp" class="nav-item">
+      <img src="icon-rsvp.jpg" alt="">
+      <span>RSVP</span>
+    </a>
+
+    <a href="#gift" class="nav-item">
+      <img src="icon-gift.jpg" alt="">
+      <span>Gift</span>
+    </a>
+
+  </div>
+
+  <script>
+
+    /* ======================================================
+       URL NAMA TAMU
+    ====================================================== */
+
+    const urlParams =
+      new URLSearchParams(window.location.search);
+
+    const guest =
+      urlParams.get('to');
+
+    if(guest){
+
+      document.getElementById('guest-name')
+      .innerText =
+      decodeURIComponent(guest);
+
+      document.getElementById("rsvp-name")
+      .value =
+      decodeURIComponent(guest);
+    }
+
+    /* ======================================================
+       MUSIC
+    ====================================================== */
+
+    const music =
+      document.getElementById("bg-music");
+
+    const musicBtn =
+      document.getElementById("music-btn");
+
+    let isPlaying = false;
+
+    musicBtn.addEventListener("click", () => {
+
+      if(isPlaying){
+
+        music.pause();
+        musicBtn.innerHTML = "▶";
+
+      }else{
+
+        music.play();
+        musicBtn.innerHTML = "❚❚";
+      }
+
+      isPlaying = !isPlaying;
+
+    });
+
+    /* ======================================================
+       OPEN INVITATION
+    ====================================================== */
+
+    document
+    .getElementById("open-invitation")
+    .addEventListener("click", function(){
+
+      document
+      .getElementById("pembuka")
+      .scrollIntoView({
+        behavior:"smooth"
+      });
+
+      if(!isPlaying){
+
+        music.play();
+
+        musicBtn.innerHTML = "❚❚";
+
+        isPlaying = true;
+      }
+
+    });
+
+    /* ======================================================
+       TOGGLE ORANG TUA
+    ====================================================== */
+
+    const toggleOrangtua =
+      document.getElementById("toggle-orangtua");
+
+    const orangtuaText =
+      document.getElementById("orangtua-text");
+
+    toggleOrangtua.addEventListener("click", function(){
+
+      orangtuaText.classList.toggle("show");
+
+      if(orangtuaText.classList.contains("show")){
+
+        toggleOrangtua.innerText =
+        "Sembunyikan Nama Orang Tua";
+
+      }else{
+
+        toggleOrangtua.innerText =
+        "Lihat Nama Orang Tua";
+      }
+
+    });
+
+    /* ======================================================
+       TOGGLE QR
+    ====================================================== */
+
+    const toggleQr =
+      document.getElementById("toggle-qr");
+
+    const qrBox =
+      document.getElementById("qr-lokasi-box");
+
+    toggleQr.addEventListener("click", function(){
+
+      qrBox.classList.toggle("show");
+
+      if(qrBox.classList.contains("show")){
+
+        toggleQr.innerText =
+        "Sembunyikan QR Lokasi";
+
+      }else{
+
+        toggleQr.innerText =
+        "Lihat QR Lokasi";
+      }
+
+    });
+
+    /* ======================================================
+       COUNTDOWN
+    ====================================================== */
+
+    const eventDate =
+      new Date("Juni 18, 2026 11:00:00").getTime();
+
+    setInterval(function(){
+
+      const now =
+        new Date().getTime();
+
+      const distance =
+        eventDate - now;
+
+      const remainingTime =
+        Math.abs(distance);
+
+      const days =
+        Math.floor(
+          remainingTime /
+          (1000 * 60 * 60 * 24)
+        );
+
+      const hours =
+        Math.floor(
+          (remainingTime %
+          (1000 * 60 * 60 * 24)) /
+          (1000 * 60 * 60)
+        );
+
+      const minutes =
+        Math.floor(
+          (remainingTime %
+          (1000 * 60 * 60)) /
+          (1000 * 60)
+        );
+
+      const seconds =
+        Math.floor(
+          (remainingTime %
+          (1000 * 60)) / 1000
+        );
+
+      document.getElementById("days")
+      .innerHTML = days;
+
+      document.getElementById("hours")
+      .innerHTML = hours;
+
+      document.getElementById("minutes")
+      .innerHTML = minutes;
+
+      document.getElementById("seconds")
+      .innerHTML = seconds;
+
+      if(distance < 0){
+
+        document
+        .getElementById("event-finished")
+        .innerHTML =
+        "Acara telah selesai";
+
+      }else{
+
+        document
+        .getElementById("event-finished")
+        .innerHTML = "";
+      }
+
+    },1000);
+
+    /* ======================================================
+       RSVP
+    ====================================================== */
+
+    const rsvpForm =
+      document.getElementById("rsvpForm");
+
+    const rsvpStatus =
+      document.getElementById("rsvp-status");
+
+    const rsvpName =
+      document.getElementById("rsvpName");
+
+    if(guest){
+
+      rsvpName.value =
+        decodeURIComponent(guest);
+
+    }
+
+    rsvpForm.addEventListener(
+      "submit",
+      function(e){
+
+        e.preventDefault();
+
+        const nama =
+          rsvpName.value.trim();
+
+        const kehadiran =
+          document.getElementById("attendance").value;
+
+        if(nama === ""){
+
+          rsvpStatus.innerText =
+            "Nama wajib diisi.";
+
+          return;
+        }
+
+        if(kehadiran === ""){
+
+          rsvpStatus.innerText =
+            "Silakan pilih kehadiran.";
+
+          return;
+        }
+
+        const formData =
+          new FormData(rsvpForm);
+
+        const scriptURL =
+          "KfycbyoM8hgX565xEeAlFOWarO3uAacfBmAO0yivQZEXPfTghR0CCbm2K_2KH3DrIX6fIqV";
+
+        fetch(scriptURL,{
+
+          method:"POST",
+
+          body:formData
+
+        })
+
+        .then(() => {
+
+          rsvpStatus.innerText =
+            "Terima kasih, RSVP berhasil dikirim.";
+
+          rsvpForm.reset();
+
+          if(guest){
+
+            rsvpName.value =
+              decodeURIComponent(guest);
+
+          }
+
+        })
+
+        .catch(() => {
+
+          rsvpStatus.innerText =
+            "Terjadi kesalahan saat mengirim RSVP.";
+
+        });
+
+      }
+    );
+
+    /* ======================================================
+       TOGGLE GIFT
+    ====================================================== */
+
+    const toggleGift =
+      document.getElementById("toggle-gift");
+
+    const giftBox =
+      document.getElementById("gift-box");
+
+    toggleGift.addEventListener("click", function(){
+
+      giftBox.classList.toggle("show");
+
+      if(giftBox.classList.contains("show")){
+
+        toggleGift.innerText =
+        "Tutup Amplop Digital";
+
+      }else{
+
+        toggleGift.innerText =
+        "Buka Amplop Digital";
+      }
+
+    });
+
+    /* ======================================================
+       COPY REKENING
+    ====================================================== */
+
+    function copyRekening(){
+
+      navigator.clipboard.writeText("1234567890");
+
+      alert("Nomor rekening berhasil disalin");
+    }
+
+    /* ======================================================
+       GALERI AUTO SLIDE
+    ====================================================== */
+
+    const galeriTrack =
+      document.getElementById("galeri-track");
+
+    const galeriItems =
+      document.querySelectorAll(".galeri-item");
+
+    let galeriIndex = 0;
+
+    function autoSlideGaleri(){
+
+      galeriIndex++;
+
+      if(galeriIndex >= galeriItems.length){
+
+        galeriIndex = 0;
+      }
+
+      galeriTrack.style.transform =
+      `translateX(-${galeriIndex * 100}%)`;
+    }
+
+    setInterval(autoSlideGaleri, 3000);
+
+    /* ======================================================
+       NAVBAR ACTIVE
+    ====================================================== */
+
+    const navItems =
+      document.querySelectorAll(".nav-item");
+
+    const sections =
+      document.querySelectorAll("section");
+
+    navItems.forEach(item => {
+
+      item.addEventListener("click", function(e){
+
+        e.preventDefault();
+
+        const target =
+          document.querySelector(
+            this.getAttribute("href")
+          );
+
+        target.scrollIntoView({
+          behavior:"smooth"
+        });
+
+      });
+
+    });
+
+    window.addEventListener("scroll", function(){
+
+      let current = "";
+
+      sections.forEach(section => {
+
+        const sectionTop =
+          section.offsetTop;
+
+        const sectionHeight =
+          section.clientHeight;
+
+        if(
+          pageYOffset >=
+          sectionTop - sectionHeight / 3
+        ){
+
+          current =
+            section.getAttribute("id");
+        }
+
+      });
+
+      navItems.forEach(item => {
+
+        item.classList.remove("active");
+
+        if(
+          item.getAttribute("href")
+          === "#" + current
+        ){
+
+          item.classList.add("active");
+        }
+
+      });
+
+    });
+
+    /* ======================================================
+       KEYBOARD HP
+    ====================================================== */
+
+    const initialHeight =
+      window.innerHeight;
+
+    window.addEventListener("resize", function(){
+
+      if(
+        window.innerHeight <
+        initialHeight - 150
+      ){
+
+        document.body.classList.add(
+          "keyboard-open"
+        );
+
+      }else{
+
+        document.body.classList.remove(
+          "keyboard-open"
+        );
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
